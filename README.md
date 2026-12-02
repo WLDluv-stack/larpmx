@@ -16,9 +16,9 @@ Un solo terminal, cuatro paneles: reproductor de música, visualizador de audio 
 
 ## 🖼️ Captura
 
-![LarpMx en acción](assets/screenshot.png)
+![LarpMx en acción](assets/screenshot-real.png)
 
-*Captura sin música cargada: el visualizador se llena de barras al reproducir una pista.*
+*Captura real: Burn My Dread sonando, con el visualizador lleno de barras.*
 
 ## ✨ Qué hace
 
