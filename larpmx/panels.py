@@ -174,10 +174,20 @@ class MusicPlayerPanel(Vertical):
                 btn = Button(label, id=btn_id)
                 btn.can_focus = False
                 yield btn
+            yield Label("🔊 80%", id="volume-label")
+            yield Label("🔀 OFF", id="shuffle-label")
 
     def on_mount(self) -> None:
         self.audio.set_on_track_change(self._refresh_now_playing)
+        self._refresh_indicators()
         self.set_interval(0.4, self._sync_progress)
+
+    def _refresh_indicators(self) -> None:
+        volume_label = self.query_one("#volume-label", Label)
+        volume_label.update(f"🔊 {self.audio.volume}%")
+        shuffle_label = self.query_one("#shuffle-label", Label)
+        shuffle_label.update(f"🔀 {'ON' if self.audio.shuffle else 'OFF'}")
+        shuffle_label.set_class(self.audio.shuffle, "--on")
 
     def _refresh_now_playing(self) -> None:
         track = self.audio.current_track
@@ -249,6 +259,18 @@ class MusicPlayerPanel(Vertical):
             event.stop()
         elif event.key in ("b", "left"):
             self.audio.prev_track()
+            event.stop()
+        elif event.key in ("plus", "equals_sign"):
+            self.audio.volume_up()
+            self._refresh_indicators()
+            event.stop()
+        elif event.key == "minus":
+            self.audio.volume_down()
+            self._refresh_indicators()
+            event.stop()
+        elif event.key == "s":
+            self.audio.toggle_shuffle()
+            self._refresh_indicators()
             event.stop()
 
 

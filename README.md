@@ -22,7 +22,7 @@ Un solo terminal, cuatro paneles: reproductor de música, visualizador de audio 
 
 ## ✨ Qué hace
 
-- **♫ Reproductor de música** — Reproduce `.mp3`, `.flac` y `.ogg` con VLC. Lista de pistas, barra de progreso, tiempo actual/total y avance automático a la siguiente canción.
+- **♫ Reproductor de música** — Reproduce `.mp3`, `.flac` y `.ogg` con VLC. Lista de pistas, barra de progreso, tiempo actual/total, volumen con `+`/`-`, modo aleatorio con `s` y avance automático a la siguiente canción.
 - **∿ Visualizador Cava** — Espectro de frecuencias en tiempo real estilo cava: `ffmpeg` decodifica el audio y `numpy` calcula la FFT en 64 bandas con escala logarítmica, a 60 fps y con colores degradados.
 - **◷ Reloj** — Hora en dígitos ASCII gigantes, con fecha completa en español.
 - **⚙ Sistema** — Monitor minimalista estilo btop: CPU total y por núcleo, RAM, swap, disco, carga del sistema y temperaturas.
@@ -80,6 +80,8 @@ MUSIC_DIR=~/Música python main.py
 | `Enter` | Reproducir la pista seleccionada |
 | `n` / `→` | Siguiente pista |
 | `b` / `←` | Pista anterior |
+| `+` / `-` | Subir / bajar volumen (de 5 en 5) |
+| `s` | Aleatorio (shuffle) sí / no |
 
 También puedes hacer clic en los botones ⏮ ⏯ ⏭.
 

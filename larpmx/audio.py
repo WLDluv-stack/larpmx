@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import random
 import shutil
 import subprocess
 import threading
@@ -187,6 +188,7 @@ class AudioEngine:
         self.tracks: list[Path] = []
         self.current_index: int = -1
         self.volume: int = 80
+        self.shuffle: bool = False
         self._lock = threading.RLock()
         self._on_track_change: Callable[[], None] | None = None
 
@@ -244,10 +246,18 @@ class AudioEngine:
             else:
                 self._player.pause()
 
+    def toggle_shuffle(self) -> bool:
+        self.shuffle = not self.shuffle
+        return self.shuffle
+
     def next_track(self) -> None:
         if not self.tracks:
             return
-        nxt = (self.current_index + 1) % len(self.tracks)
+        if self.shuffle and len(self.tracks) > 1:
+            choices = [i for i in range(len(self.tracks)) if i != self.current_index]
+            nxt = random.choice(choices)
+        else:
+            nxt = (self.current_index + 1) % len(self.tracks)
         self.play_index(nxt)
 
     def prev_track(self) -> None:

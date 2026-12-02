@@ -96,6 +96,22 @@ Screen {
     color: #cba6f7;
 }
 
+#volume-label {
+    color: #a6e3a1;
+    text-style: bold;
+    margin: 1 0 0 2;
+}
+
+#shuffle-label {
+    color: #6c7086;
+    text-style: bold;
+    margin: 1 0 0 1;
+}
+
+#shuffle-label.--on {
+    color: #cba6f7;
+}
+
 #panel-visualizer {
     content-align: center bottom;
 }
