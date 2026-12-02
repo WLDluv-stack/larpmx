@@ -1,0 +1,111 @@
+Screen {
+    layout: grid;
+    grid-size: 2 2;
+    grid-columns: 1fr 1fr;
+    grid-rows: 1fr 1fr;
+    width: 100%;
+    height: 100%;
+    background: #1e1e2e;
+    color: #cdd6f4;
+}
+
+.panel {
+    width: 100%;
+    height: 100%;
+    background: #181825;
+    border: round #45475a;
+    border-title-color: #a6adc8;
+    border-title-style: bold;
+    padding: 0 1;
+}
+
+.panel:focus,
+.panel:focus-within {
+    border: round #cba6f7;
+    border-title-color: #cba6f7;
+    background: #1e1e2e;
+}
+
+#player-header {
+    height: 1;
+    color: #89b4fa;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#track-list {
+    height: 1fr;
+    background: #11111b;
+    border: solid #313244;
+    margin-bottom: 1;
+}
+
+#track-list > ListItem {
+    color: #cdd6f4;
+    padding: 0 1;
+}
+
+#track-list > ListItem.--highlight {
+    background: #313244;
+    color: #cba6f7;
+    text-style: bold;
+}
+
+#now-playing {
+    height: 1;
+    color: #a6e3a1;
+    text-style: bold;
+}
+
+#progress-row {
+    height: 1;
+    layout: horizontal;
+    margin-bottom: 1;
+}
+
+#progress-bar {
+    width: 1fr;
+    color: #cba6f7;
+}
+
+#time-label {
+    width: auto;
+    min-width: 13;
+    color: #a6adc8;
+    text-align: right;
+    margin-left: 1;
+}
+
+#controls-row {
+    height: 3;
+    layout: horizontal;
+    align: center middle;
+}
+
+#controls-row Button {
+    min-width: 6;
+    height: 3;
+    margin: 0 1 0 0;
+    background: #313244;
+    color: #cdd6f4;
+    border: none;
+}
+
+#controls-row Button:hover {
+    background: #45475a;
+    color: #cba6f7;
+}
+
+#panel-visualizer {
+    content-align: center bottom;
+}
+
+#panel-clock {
+    content-align: center middle;
+    color: #89dceb;
+}
+
+#panel-btop {
+    padding: 0 1;
+    color: #cdd6f4;
+}

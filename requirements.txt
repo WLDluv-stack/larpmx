@@ -1,0 +1,4 @@
+textual>=0.80.0
+python-vlc>=3.0.0
+numpy>=1.26.0
+psutil>=6.0.0
