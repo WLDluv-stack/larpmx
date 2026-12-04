@@ -20,6 +20,12 @@ Un solo terminal, cuatro paneles: reproductor de música, visualizador de audio 
 
 *Captura real: Burn My Dread sonando, con el visualizador lleno de barras.*
 
+## 🎬 Demo
+
+![Demo animada de LarpMx](assets/demo.gif)
+
+*La app corriendo: el visualizador baila con el audio, el reloj avanza y se ven los indicadores de volumen y shuffle.*
+
 ## ✨ Qué hace
 
 - **♫ Reproductor de música** — Reproduce `.mp3`, `.flac` y `.ogg` con VLC. Lista de pistas, barra de progreso, tiempo actual/total, volumen con `+`/`-`, modo aleatorio con `s` y avance automático a la siguiente canción.
